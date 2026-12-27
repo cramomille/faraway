@@ -39,13 +39,15 @@
 #'        
 #' @export
 save_game <- function(dir = "data",
-                      ext = "0000",
+                      ext = "1000",
                       scores) { 
   
   # CHECK PARAMS -------------------------------------------------------------
   if (!is.list(scores)) stop("le parametre 'scores' doit etre une liste de vecteurs")
   if (length(scores) < 2 || length(scores) > 6) stop("il ne peut y avoir qu'entre 2 et 6 joueuses")
-  if (!grepl("^0[01]{3}$", ext)) stop("le parametre 'ext' doit etre un code comme '1000' ou '0110'")
+  if (!grepl("^(1000|0[01]{3})$", ext) || ext == "0000") {
+    stop("le parametre 'ext' doit etre '1000' (aucune) ou un code comme '0110'")
+  }
   
   for (i in seq_along(scores)) {
     v <- scores[[i]]
@@ -96,31 +98,6 @@ save_game <- function(dir = "data",
   
   # Renommage des colonnes des scores
   names(df) <- c("joueuse", "C8", "C7", "C6", "C5", "C4", "C3", "C2", "C1", "CS")
-  
-  # Verification des noms de joueuses precedemment enregistrees
-  joueuses <- character()
-
-  if (length(fichiers) > 0) {
-    for (f in fichiers) {
-      ancien_df <- read.csv(f, stringsAsFactors = FALSE)
-      joueuses <- union(joueuses, ancien_df$joueuse)
-    }
-    
-    nouvelles <- setdiff(df$joueuse, joueuses)
-    
-    if (length(nouvelles) > 0) {
-      message(
-        "nouvelles joueuses detectees : ",
-        paste(nouvelles, collapse = ", ")
-      )
-      
-      answer <- readline("confirmer l'enregistrement ? (o/n) : ")
-      
-      if (tolower(answer) != "o") {
-        stop("ENREGISTREMENT ANNULE")
-      }
-    }
-  }
   
   # Creation de l'identifiant
   if (length(fichiers) == 0) {
