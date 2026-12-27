@@ -11,16 +11,16 @@
 #' @param ext code a utiliser pour definir si et quelles extensions ont ete 
 #' utilisees :
 #'  1000 : aucune
-#'  0100 : Sous Un Ciel d'Etoiles
-#'  0010 : Le Peuple du Dessous
+#'  0100 : Le Peuple du Dessous
+#'  0010 : Sous Un Ciel d'Etoiles
 #'  0001 : Au-Dela du Voile
 #'  0110 : Sous Un Ciel d'Etoiles + Le Peuple du Dessous
+#'  ...
 #' @param scores une liste de vecteurs (entre 2 et 6) :
 #'   - premier element : une chaine de caracteres correspondant au nom de la 
 #'   joueuse
 #'   - neuf autres elements : des valeurs numeriques correspondants aux scores 
 #'   des 8 cartes (de la 8e a la 1ere) et a celui des cartes sanctuaires
-#'  ...
 #'
 #' @return 
 #' La fonction renvoie le chemin vers le fichier Rdata cree ou remplace lors de 
@@ -336,11 +336,11 @@ save_game(
 ## debut 2026 ----
 ### [40 - 50] ----
 save_game(
-  ext = "0010",
+  ext = "0100",
   scores = list(c("franck",        2,  0,  0,  0, 12, 20, 14, 12, 15),
                 c("rose",          0,  0,  6,  0,  0,  0,  4, 20, 19)))
 save_game(
-  ext = "0100",
+  ext = "0010",
   scores = list(c("franck",        0,  4,  2,  0,  0,  0, 13,  0, 13),
                 c("rose",          0, 20,  6,  7,  3, 28,  6, 10, 18)))
 save_game(
