@@ -1,6 +1,7 @@
 const toutesLesLignes = [];
-
 const colonnesScores = ["C8", "C7", "C6", "C5", "C4", "C3", "C2", "C1", "CS"];
+const codes = ["1000", "0110", "0100", "0010", "0001", "0101", "0011", "0111"];
+const selection = new Set(["all"]);
 
 
 // ==================================================
@@ -41,42 +42,41 @@ async function lireCSV(url) {
 async function chargerParties() {
     for (let numero = 1; ; numero++) {
         const partie = String(numero).padStart(4, "0");
+        let lignes;
+        let code;
 
-        try {
-            const lignes =
-                await lireCSV(`r/data/faraway_game_${partie}.csv`);
-
-            lignes.forEach(ligne => {
-                ligne.partie = partie;
-                ligne.score = calculerScore(ligne);
-                toutesLesLignes.push(ligne);
-            });
-
-        } catch {
-            break;
+        for (code of codes) {
+            try {
+                lignes = await lireCSV(`r/data/faraway_game_${partie}_${code}.csv`);
+                break;
+            } catch {
+                // on essaie le code suivant
+            }
         }
+
+        if (!lignes) break;
+
+        lignes.forEach(ligne => {
+            ligne.partie = partie;
+            ligne.score = calculerScore(ligne);
+            ligne.extensions = ["ext1", "ext2", "ext3"]
+                .filter((_, i) => code[i + 1] === "1");
+            toutesLesLignes.push(ligne);
+        });
     }
 }
 
 
 // ==================================================
-// SCORE
+// SCORE ET MÉDIANE
 // ==================================================
 
 function calculerScore(joueur) {
     return colonnesScores.reduce((total, colonne) => {
         const valeur = Number(joueur[colonne]);
-
-        return Number.isNaN(valeur)
-            ? total
-            : total + valeur;
+        return Number.isNaN(valeur) ? total : total + valeur;
     }, 0);
 }
-
-
-// ==================================================
-// MÉDIANE
-// ==================================================
 
 function calculerMediane(valeurs) {
     const triees = [...valeurs].sort((a, b) => a - b);
@@ -92,30 +92,23 @@ function calculerMediane(valeurs) {
 // STATISTIQUES PAR JOUEUSE
 // ==================================================
 
-function calculerStatistiquesJoueuses() {
+function calculerStatistiquesJoueuses(lignes) {
     const joueuses = {};
     const parties = {};
 
-    toutesLesLignes.forEach(joueur => {
+    lignes.forEach(joueur => {
         const nom = joueur.joueuse;
 
-        joueuses[nom] ??= {
-            nom,
-            scores: [],
-            victoires: 0
-        };
-
+        joueuses[nom] ??= { nom, scores: [], victoires: 0 };
         joueuses[nom].scores.push(joueur.score);
 
         parties[joueur.partie] ??= [];
         parties[joueur.partie].push(joueur);
     });
 
-
     // Victoires
     Object.values(parties).forEach(partie => {
-        const meilleurScore =
-            Math.max(...partie.map(j => j.score));
+        const meilleurScore = Math.max(...partie.map(j => j.score));
 
         partie.forEach(joueur => {
             if (joueur.score === meilleurScore) {
@@ -124,40 +117,24 @@ function calculerStatistiquesJoueuses() {
         });
     });
 
-
     // Top 20
-    const tousLesScores = toutesLesLignes
+    const tousLesScores = lignes
         .map(j => j.score)
         .sort((a, b) => b - a);
 
     const limiteTop20 =
         tousLesScores[Math.min(19, tousLesScores.length - 1)];
 
-
     return Object.values(joueuses)
-        .map(joueuse => {
-            const scores = joueuse.scores;
-
-            return {
-                nom: joueuse.nom,
-                parties: scores.length,
-
-                pourcentageVictoire:
-                    joueuse.victoires / scores.length * 100,
-
-                scoresTop20:
-                    scores.filter(s => s >= limiteTop20).length,
-
-                meilleurScore:
-                    Math.max(...scores),
-
-                scoreMin:
-                    Math.min(...scores),
-
-                scoreMedian:
-                    calculerMediane(scores)
-            };
-        })
+        .map(({ nom, scores, victoires }) => ({
+            nom,
+            parties: scores.length,
+            pourcentageVictoire: victoires / scores.length * 100,
+            scoresTop20: scores.filter(s => s >= limiteTop20).length,
+            meilleurScore: Math.max(...scores),
+            scoreMin: Math.min(...scores),
+            scoreMedian: calculerMediane(scores)
+        }))
         .filter(joueuse => joueuse.parties > 3)
         .sort((a, b) => b.parties - a.parties);
 }
@@ -168,7 +145,6 @@ function calculerStatistiquesJoueuses() {
 // ==================================================
 
 function afficherTableauJoueuses(statistiques) {
-
     const colonnes = [
         ["<br>player", "col-left"],
         ["nb <br>games", "col-right"],
@@ -189,10 +165,8 @@ function afficherTableauJoueuses(statistiques) {
                 ).join("")}
             </tr>
         </thead>
-
         <tbody>
             ${statistiques.map(joueuse => {
-
                 const valeurs = [
                     joueuse.nom,
                     joueuse.parties,
@@ -203,26 +177,19 @@ function afficherTableauJoueuses(statistiques) {
                     Math.round(joueuse.scoreMedian)
                 ];
 
-                return `
-                    <tr>
-                        ${valeurs.map((valeur, i) =>
-                            `<td class="${colonnes[i][1]}">${valeur}</td>`
-                        ).join("")}
-                    </tr>
-                `;
-
+                return `<tr>${valeurs.map((valeur, i) =>
+                    `<td class="${colonnes[i][1]}">${valeur}</td>`
+                ).join("")}</tr>`;
             }).join("")}
         </tbody>
     `;
 
-    document
-        .getElementById("tableau-joueuses")
-        .replaceChildren(tableau);
+    document.getElementById("tableau-joueuses").replaceChildren(tableau);
 }
 
 
 // ==================================================
-// CLASSEMENT
+// CLASSEMENT ET TABLEAU DES SCORES
 // ==================================================
 
 function classerScores(liste) {
@@ -230,42 +197,25 @@ function classerScores(liste) {
     let scorePrecedent;
 
     return [...liste]
-        .sort((a, b) =>
-            b.score - a.score ||
-            a.ordre - b.ordre
-        )
+        .sort((a, b) => b.score - a.score || a.ordre - b.ordre)
         .map((joueur, index) => {
-
             if (joueur.score !== scorePrecedent) {
                 rang = index + 1;
                 scorePrecedent = joueur.score;
             }
 
-            return {
-                ...joueur,
-                rang
-            };
+            return { ...joueur, rang };
         });
 }
 
-
-// ==================================================
-// TABLEAU DES SCORES
-// ==================================================
-
-function afficherTableauScores() {
-
-    const parties = [
-        ...new Set(
-            toutesLesLignes.map(j => j.partie)
-        )
-    ].sort();
+function afficherTableauScores(lignes) {
+    const parties = [...new Set(toutesLesLignes.map(j => j.partie))].sort();
 
     const dernierePartie1 = parties.at(-1);
     const dernierePartie2 = parties.at(-2);
     const dernierePartie3 = parties.at(-3);
 
-    const scores = toutesLesLignes.map((joueur, ordre) => ({
+    const scores = lignes.map((joueur, ordre) => ({
         id: `${joueur.partie}_${ordre}`,
         joueuse: joueur.joueuse,
         score: joueur.score,
@@ -273,30 +223,18 @@ function afficherTableauScores() {
         ordre
     }));
 
-
     const classement = classerScores(scores);
-
-
-    // --------------------------------------------------
-    // Colonnes
-    // --------------------------------------------------
 
     const colonnes = [
         ["rank", "col-right"],
         ["player", "col-left"],
         ["score", "col-right"],
         ["new", "col-left"],
-
         ["rank", "col-right"],
         ["player", "col-left"],
         ["score", "col-right"],
         ["new", "col-left"]
     ];
-
-
-    // --------------------------------------------------
-    // Création du tableau
-    // --------------------------------------------------
 
     const tableau = document.createElement("table");
 
@@ -308,24 +246,14 @@ function afficherTableauScores() {
                 ).join("")}
             </tr>
         </thead>
-
         <tbody></tbody>
     `;
 
     const tbody = tableau.querySelector("tbody");
 
-
-    // --------------------------------------------------
-    // Création des lignes
-    // --------------------------------------------------
-
     for (let i = 0; i < Math.ceil(classement.length / 2); i++) {
-
         const gauche = classement[i];
-
-        const droite =
-            classement[classement.length - 1 - i];
-
+        const droite = classement[classement.length - 1 - i];
         const joueurs = [gauche];
 
         if (droite && droite.id !== gauche.id) {
@@ -335,27 +263,16 @@ function afficherTableauScores() {
         const ligne = document.createElement("tr");
 
         joueurs.forEach(joueur => {
+            const nouveau =
+                joueur.partie === dernierePartie1 ? "x1"
+                : joueur.partie === dernierePartie2 ? "x2"
+                : joueur.partie === dernierePartie3 ? "x3"
+                : "";
 
-            const nouveau = 
-                joueur.partie === dernierePartie1
-                    ? "x1"
-                    : joueur.partie === dernierePartie2
-                        ? "x2"
-                        : joueur.partie === dernierePartie3
-                            ? "x3"
-                            : "";
-
-            const valeurs = [
-                joueur.rang,
-                joueur.joueuse,
-                joueur.score,
-                nouveau
-            ];
+            const valeurs = [joueur.rang, joueur.joueuse, joueur.score, nouveau];
 
             valeurs.forEach((valeur, index) => {
-
                 const cellule = document.createElement("td");
-
                 cellule.textContent = valeur;
                 cellule.classList.add(colonnes[index][1]);
 
@@ -367,66 +284,100 @@ function afficherTableauScores() {
             });
         });
 
-
-        // Si la ligne n'a qu'un joueur,
-        // ajouter les 4 cellules manquantes.
         while (ligne.children.length < 8) {
-            const cellule = document.createElement("td");
-            ligne.appendChild(cellule);
+            ligne.appendChild(document.createElement("td"));
         }
-
 
         tbody.appendChild(ligne);
     }
 
-    document
-        .getElementById("tableau-scores")
-        .replaceChildren(tableau);
+    document.getElementById("tableau-scores").replaceChildren(tableau);
 }
 
 
 // ==================================================
-// STATISTIQUES GÉNÉRALES
+// FILTRES
 // ==================================================
 
-async function afficherStatistiques() {
+function filtrerLignes() {
+    if (selection.has("all")) return toutesLesLignes;
 
-    try {
+    if (selection.has("none")) {
+        return toutesLesLignes.filter(l => l.extensions.length === 0);
+    }
 
-        await chargerParties();
+    // exactement les extensions sélectionnées, ni plus ni moins
+    return toutesLesLignes.filter(l =>
+        l.extensions.length === selection.size &&
+        l.extensions.every(ext => selection.has(ext))
+    );
+}
 
-        const scores =
-            toutesLesLignes.map(j => j.score);
+function initialiserFiltres() {
+    const boutons = document.querySelectorAll("#filtres button");
+
+    boutons.forEach(bouton => {
+        bouton.addEventListener("click", () => {
+            const filtre = bouton.dataset.filtre;
+
+            if (filtre === "all" || filtre === "none") {
+                selection.clear();
+                selection.add(filtre);
+            } else {
+                selection.delete("all");
+                selection.delete("none");
+
+                if (selection.has(filtre)) {
+                    selection.delete(filtre);
+                } else {
+                    selection.add(filtre);
+                }
+            }
+
+            if (selection.size === 0) selection.add("all");
+
+            boutons.forEach(b =>
+                b.classList.toggle("actif", selection.has(b.dataset.filtre))
+            );
+
+            actualiserAffichage();
+        });
+    });
+}
 
 
-        const nombreDeParties =
-            new Set(
-                toutesLesLignes.map(j => j.partie)
-            ).size;
+// ==================================================
+// AFFICHAGE
+// ==================================================
 
+function actualiserAffichage() {
+    const lignes = filtrerLignes();
+    const scores = lignes.map(j => j.score);
+    const nombreDeParties = new Set(lignes.map(j => j.partie)).size;
 
-        document.getElementById("stats").textContent =
-            `Nombre de parties : ${nombreDeParties}
+    document.getElementById("stats").textContent =
+        scores.length === 0
+            ? "Aucune partie pour cette sélection."
+            : `Nombre de parties : ${nombreDeParties}
              Nombre de scores  : ${scores.length}
              Score maximum     : ${Math.max(...scores)}
              Score minimum     : ${Math.min(...scores)}
              Score médian      : ${calculerMediane(scores)}`;
 
+    afficherTableauJoueuses(calculerStatistiquesJoueuses(lignes));
+    afficherTableauScores(lignes);
+}
 
-        afficherTableauJoueuses(
-            calculerStatistiquesJoueuses()
-        );
-
-        afficherTableauScores();
-
+async function afficherStatistiques() {
+    try {
+        await chargerParties();
+        initialiserFiltres();
+        actualiserAffichage();
     } catch (erreur) {
-
         console.error(erreur);
-
         document.getElementById("stats").textContent =
             "Erreur lors du chargement des données.";
     }
 }
-
 
 afficherStatistiques();
