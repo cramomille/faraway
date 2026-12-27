@@ -60,8 +60,7 @@ h2 {
 #filtres {
     display: flex;
     justify-content: space-between;
-    gap: 1.5rem;
-    margin: 1rem 0;
+    margin: 10px 0 35px 0
 }
 
 #filtres button {
