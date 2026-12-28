@@ -221,7 +221,7 @@ function afficherGraphiqueScores(lignes, statistiques) {
     const droite = 10;
     const hauteurLigne = 30;
     const hauteur = noms.length * hauteurLigne + 20;
-    const ecart = 0.17 * hauteurLigne;
+    const ecart = 0.2 * hauteurLigne;
 
     const x = score =>
         gauche + (score - min) / (max - min) * (largeur - gauche - droite);
