@@ -262,7 +262,7 @@ function afficherGraphiqueScores(lignes, statistiques) {
 
                 svg += `<circle cx="${x(Number(score))}" cy="${y}" r="3"
                             fill="${dernier ? "#e84250" : "#000"}"
-                            fill-opacity="${dernier ? 1 : 0.8}">
+                            fill-opacity="1">
                             <title>${nom} : ${score}${dernier ? " (dernière partie)" : ""}</title>
                         </circle>`;
             }
@@ -299,14 +299,13 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
 
     const triees = lignes.map(l => l.score).sort((a, b) => a - b);
     const seuils = [0.2, 0.4, 0.6, 0.8].map(p => calculerQuantile(triees, p));
-    const opacites = [0.1, 0.3, 0.5, 0.75, 1];
 
     const largeur = 460;
     const gauche = 65;
     const largeurBarre = largeur - gauche;
     const hauteurBarre = 22;
-    const hauteurLigne = 30;
-    const espace = 3;
+    const espace = 2;
+    const hauteurLigne = hauteurBarre + espace;
     const basBarres = statistiques.length * hauteurLigne;
 
     let svg = "";
