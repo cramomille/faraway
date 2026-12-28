@@ -243,19 +243,27 @@ function afficherGraphiqueScores(lignes, statistiques) {
 
         svg += `<text x="${gauche - 10}" y="${centre + 3}" text-anchor="end">${nom}</text>`;
 
-        const groupes = {};
-
-        donnees
+        const scoresJoueuse = donnees
             .filter(l => l.joueuse === nom)
-            .forEach(l => groupes[l.score] = (groupes[l.score] || 0) + 1);
+            .map(l => l.score);
+
+        // Score de sa partie la plus récente dans la sélection
+        const dernierScore = scoresJoueuse.at(-1);
+
+        const groupes = {};
+        scoresJoueuse.forEach(s => groupes[s] = (groupes[s] || 0) + 1);
 
         Object.entries(groupes).forEach(([score, n]) => {
             for (let k = 0; k < n; k++) {
                 const y = centre + (k - (n - 1) / 2) * ecart;
 
+                // Un seul point en rouge, même si le score apparaît plusieurs fois
+                const dernier = Number(score) === dernierScore && k === n - 1;
+
                 svg += `<circle cx="${x(Number(score))}" cy="${y}" r="3"
-                            fill="#000" fill-opacity="0.7">
-                            <title>${nom} : ${score}</title>
+                            fill="${dernier ? "#e84250" : "#000"}"
+                            fill-opacity="${dernier ? 1 : 0.8}">
+                            <title>${nom} : ${score}${dernier ? " (dernière partie)" : ""}</title>
                         </circle>`;
             }
         });
