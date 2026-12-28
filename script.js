@@ -298,6 +298,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
     const largeurBarre = largeur - gauche;
     const hauteurBarre = 22;
     const hauteurLigne = 30;
+    const espace = 2;
     const basBarres = statistiques.length * hauteurLigne;
 
     let svg = "";
@@ -326,14 +327,14 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
             const l = part * largeurBarre;
 
             svg += `
-                <rect x="${x}" y="${y}" width="${l}" height="${hauteurBarre}"
+                <rect x="${x}" y="${y}" width="${Math.max(l - espace, 0)}" height="${hauteurBarre}"
                     fill="${couleurs_b[k]}">
                     <title>${joueuse.nom} : ${Math.round(part * 100)} %</title>
                 </rect>`;
 
             if (part >= 0.07) {
                 svg += `
-                    <text x="${x + l / 2}" y="${yTexte}" text-anchor="middle" fill= "#fff">
+                    <text x="${x + (l - espace) / 2}" y="${yTexte}" text-anchor="middle" fill= "#fff">
                         ${Math.round(part * 100)}%
                     </text>`;
             }
@@ -357,7 +358,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
 
         svg += `
             <rect x="${x}" y="${basBarres + 8}" width="10" height="10"
-                fill="${couleurs[k]}"/>
+                fill="${couleurs_b[k]}"/>
             <text x="${x + 15}" y="${basBarres + 16}">${texte}</text>`;
     });
 
