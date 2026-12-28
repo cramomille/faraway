@@ -11,6 +11,8 @@ const codes = [
     "0111"  // People from Below + Under Starry Skies + Beyond the Veil
 ];
 const selection = new Set(["all"]);
+const couleurs_a = ["#f9c4a7", "#f191a3", "#c473a7", "#7f5ca3", "#4c3c90"];
+const couleurs_b = ["#ffdd94", "#f7ae83", "#ef776e", "#e73458", "#95254c"];
 
 
 // ==================================================
@@ -325,14 +327,13 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
 
             svg += `
                 <rect x="${x}" y="${y}" width="${l}" height="${hauteurBarre}"
-                      fill="#e84250" fill-opacity="${opacites[k]}">
+                    fill="${couleurs_a[k]}">
                     <title>${joueuse.nom} : ${Math.round(part * 100)} %</title>
                 </rect>`;
 
             if (part >= 0.07) {
                 svg += `
-                    <text x="${x + l / 2}" y="${yTexte}" text-anchor="middle"
-                          fill="${k >= 3 ? "#fff" : "#000"}">
+                    <text x="${x + l / 2}" y="${yTexte}" text-anchor="middle" fill= "#fff">
                         ${Math.round(part * 100)}%
                     </text>`;
             }
