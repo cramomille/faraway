@@ -327,7 +327,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
 
             svg += `
                 <rect x="${x}" y="${y}" width="${l}" height="${hauteurBarre}"
-                    fill="${couleurs_a[k]}">
+                    fill="${couleurs_b[k]}">
                     <title>${joueuse.nom} : ${Math.round(part * 100)} %</title>
                 </rect>`;
 
@@ -357,13 +357,13 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
 
         svg += `
             <rect x="${x}" y="${basBarres + 8}" width="10" height="10"
-                  fill="#e84250" fill-opacity="${opacites[k]}"/>
+                fill="${couleurs[k]}"/>
             <text x="${x + 15}" y="${basBarres + 16}">${texte}</text>`;
     });
 
     conteneur.innerHTML = `
         <svg viewBox="0 0 ${largeur} ${basBarres + 22}" width="100%"
-             font-size="10" fill="#9d9d9c">
+            font-size="10" fill="#9d9d9c">
             ${svg}
         </svg>`;
 }
