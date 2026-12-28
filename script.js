@@ -189,6 +189,76 @@ function afficherTableauJoueuses(statistiques) {
 
 
 // ==================================================
+// GRAPHIQUE DES SCORES
+// ==================================================
+
+function afficherGraphiqueScores(lignes, statistiques) {
+    const conteneur = document.getElementById("graphique-scores");
+
+    if (statistiques.length === 0) {
+        conteneur.textContent = "Pas assez de parties pour cette sélection.";
+        return;
+    }
+
+    const noms = statistiques.map(j => j.nom);
+    const donnees = lignes.filter(l => noms.includes(l.joueuse));
+    const scores = donnees.map(l => l.score);
+
+    const min = Math.floor(Math.min(...scores) / 10) * 10;
+    const max = Math.max(Math.ceil(Math.max(...scores) / 10) * 10, min + 10);
+
+    const largeur = 460;
+    const gauche = 65;
+    const droite = 10;
+    const hauteurLigne = 30;
+    const hauteur = noms.length * hauteurLigne + 20;
+    const ecart = 0.17 * hauteurLigne;
+
+    const x = score =>
+        gauche + (score - min) / (max - min) * (largeur - gauche - droite);
+
+    let svg = "";
+
+    // Lignes verticales et graduations
+    for (let v = min; v <= max; v += 10) {
+        svg += `
+            <line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${hauteur - 20}" stroke="#ddd"/>
+            <text x="${x(v)}" y="${hauteur - 6}" text-anchor="middle">${v}</text>`;
+    }
+
+    // Une ligne par joueuse
+    noms.forEach((nom, i) => {
+        const centre = i * hauteurLigne + hauteurLigne / 2;
+
+        svg += `<text x="${gauche - 10}" y="${centre + 3}" text-anchor="end">${nom}</text>`;
+
+        const groupes = {};
+
+        donnees
+            .filter(l => l.joueuse === nom)
+            .forEach(l => groupes[l.score] = (groupes[l.score] || 0) + 1);
+
+        Object.entries(groupes).forEach(([score, n]) => {
+            for (let k = 0; k < n; k++) {
+                const y = centre + (k - (n - 1) / 2) * ecart;
+
+                svg += `<circle cx="${x(Number(score))}" cy="${y}" r="3"
+                            fill="#000" fill-opacity="0.7">
+                            <title>${nom} : ${score}</title>
+                        </circle>`;
+            }
+        });
+    });
+
+    conteneur.innerHTML = `
+        <svg viewBox="0 0 ${largeur} ${hauteur}" width="100%"
+             font-size="10" fill="#9d9d9c">
+            ${svg}
+        </svg>`;
+}
+
+
+// ==================================================
 // CLASSEMENT ET TABLEAU DES SCORES
 // ==================================================
 
@@ -364,7 +434,10 @@ function actualiserAffichage() {
              Score minimum     : ${Math.min(...scores)}
              Score médian      : ${calculerMediane(scores)}`;
 
-    afficherTableauJoueuses(calculerStatistiquesJoueuses(lignes));
+    const statistiques = calculerStatistiquesJoueuses(lignes);
+
+    afficherTableauJoueuses(statistiques);
+    afficherGraphiqueScores(lignes, statistiques);
     afficherTableauScores(lignes);
 }
 
