@@ -156,6 +156,12 @@ function calculerStatistiquesJoueuses(lignes) {
 // ==================================================
 
 function afficherTableauJoueuses(statistiques) {
+
+    if (statistiques.length === 0) {
+        conteneur.textContent = "Pas assez de parties dans cette configuration.";
+        return;
+    }
+
     const colonnes = [
         ["<br>player", "col-left"],
         ["nb <br>games", "col-right"],
@@ -207,7 +213,7 @@ function afficherGraphiqueScores(lignes, statistiques) {
     const conteneur = document.getElementById("graphique-scores");
 
     if (statistiques.length === 0) {
-        conteneur.textContent = "Pas assez de parties pour cette sélection.";
+        conteneur.textContent = "Pas assez de parties dans cette configuration.";
         return;
     }
 
@@ -293,7 +299,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
     const conteneur = document.getElementById("graphique-quintiles");
 
     if (statistiques.length === 0) {
-        conteneur.textContent = "Pas assez de parties pour cette sélection.";
+        conteneur.textContent = "Pas assez de parties dans cette configuration.";
         return;
     }
 
@@ -398,6 +404,12 @@ function classerScores(liste) {
 }
 
 function afficherTableauScores(lignes) {
+
+    if (statistiques.length === 0) {
+        conteneur.textContent = "Pas assez de parties dans cette configuration.";
+        return;
+    }
+
     const parties = [...new Set(toutesLesLignes.map(j => j.partie))].sort();
 
     const dernierePartie1 = parties.at(-1);
