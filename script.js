@@ -304,7 +304,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
     const gauche = 65;
     const largeurBarre = largeur - gauche;
     const hauteurBarre = 22;
-    const espace = 2;
+    const espace = 4;
     const hauteurLigne = hauteurBarre + espace;
     const basBarres = statistiques.length * hauteurLigne;
 
