@@ -298,7 +298,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
     const largeurBarre = largeur - gauche;
     const hauteurBarre = 22;
     const hauteurLigne = 30;
-    const espace = 2;
+    const espace = 3;
     const basBarres = statistiques.length * hauteurLigne;
 
     let svg = "";
@@ -354,7 +354,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
     ];
 
     tranches.forEach((texte, k) => {
-        const x = k * (largeur / 5) + 15;
+        const x = gauche + k * (largeurBarre / 5);
 
         svg += `
             <rect x="${x}" y="${basBarres + 8}" width="10" height="10"
