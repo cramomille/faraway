@@ -563,6 +563,8 @@ async function afficherStatistiques() {
         console.error(erreur);
         document.getElementById("stats").textContent =
             "Erreur lors du chargement des données.";
+        ["tableau-joueuses", "graphique-scores", "tableau-scores", "graphique-quintiles"]
+            .forEach(id => document.getElementById(id).textContent = "");
     }
 }
 
