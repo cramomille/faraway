@@ -157,6 +157,8 @@ function calculerStatistiquesJoueuses(lignes) {
 
 function afficherTableauJoueuses(statistiques) {
 
+    const conteneur = document.getElementById("tableau-joueuses");
+
     if (statistiques.length === 0) {
         conteneur.textContent = "Pas assez de parties dans cette configuration.";
         return;
@@ -405,8 +407,9 @@ function classerScores(liste) {
 
 function afficherTableauScores(lignes) {
 
-    if (statistiques.length === 0) {
-        conteneur.textContent = "Pas assez de parties dans cette configuration.";
+    if (lignes.length === 0) {
+        document.getElementById("tableau-scores").textContent =
+            "Aucune partie dans cette configuration.";
         return;
     }
 
