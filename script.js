@@ -342,7 +342,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
             if (part >= 0.07) {
                 svg += `
                     <text x="${x + (l - espace) / 2}" y="${yTexte}" text-anchor="middle" fill= "#fff">
-                        ${Math.round(part * 100)}%
+                        ${Math.round(part * 100)}
                     </text>`;
             }
 
