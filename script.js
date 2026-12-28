@@ -1,6 +1,15 @@
 const toutesLesLignes = [];
 const colonnesScores = ["C8", "C7", "C6", "C5", "C4", "C3", "C2", "C1", "CS"];
-const codes = ["1000", "0110", "0100", "0010", "0001", "0101", "0011", "0111"];
+const codes = [
+    "1000", // No Extension
+    "0100", // People from Below
+    "0010", // Under Starry Skies
+    "0001", // Beyond the Veil
+    "0110", // People from Below + Under Starry Skies
+    "0101", // People from Below + Beyond the Veil
+    "0011", // Under Starry Skies + Beyond the Veil
+    "0111"  // People from Below + Under Starry Skies + Beyond the Veil
+];
 const selection = new Set(["all"]);
 
 
@@ -259,6 +268,107 @@ function afficherGraphiqueScores(lignes, statistiques) {
 
 
 // ==================================================
+// GRAPHIQUE DES QUINTILES
+// ==================================================
+
+function calculerQuantile(triees, p) {
+    const position = (triees.length - 1) * p;
+    const bas = Math.floor(position);
+    const haut = Math.ceil(position);
+
+    return triees[bas] + (triees[haut] - triees[bas]) * (position - bas);
+}
+
+function afficherGraphiqueQuintiles(lignes, statistiques) {
+    const conteneur = document.getElementById("graphique-quintiles");
+
+    if (statistiques.length === 0) {
+        conteneur.textContent = "Pas assez de parties pour cette sélection.";
+        return;
+    }
+
+    const triees = lignes.map(l => l.score).sort((a, b) => a - b);
+    const seuils = [0.2, 0.4, 0.6, 0.8].map(p => calculerQuantile(triees, p));
+    const opacites = [0.1, 0.3, 0.5, 0.75, 1];
+
+    const largeur = 460;
+    const hauteurBarre = 240;
+    const colonne = largeur / statistiques.length;
+    const largeurBarre = Math.min(colonne * 0.75, 50);
+
+    let svg = "";
+
+    statistiques.forEach((joueuse, i) => {
+        const scores = lignes
+            .filter(l => l.joueuse === joueuse.nom)
+            .map(l => l.score);
+
+        // Nombre de scores dans chaque tranche
+        const effectifs = [0, 0, 0, 0, 0];
+
+        scores.forEach(score => {
+            const tranche = seuils.findIndex(seuil => score <= seuil);
+            effectifs[tranche === -1 ? 4 : tranche]++;
+        });
+
+        const centre = i * colonne + colonne / 2;
+        let y = hauteurBarre;
+
+        effectifs.forEach((effectif, k) => {
+            const part = effectif / scores.length;
+            const h = part * hauteurBarre;
+            y -= h;
+
+            svg += `
+                <rect x="${centre - largeurBarre / 2}" y="${y}"
+                      width="${largeurBarre}" height="${h}"
+                      fill="#e84250" fill-opacity="${opacites[k]}">
+                    <title>${joueuse.nom} : ${Math.round(part * 100)} %</title>
+                </rect>`;
+
+            if (part >= 0.05) {
+                svg += `
+                    <text x="${centre}" y="${y + h / 2 + 3}" text-anchor="middle"
+                          fill="${k >= 3 ? "#fff" : "#000"}">
+                        ${Math.round(part * 100)}%
+                    </text>`;
+            }
+        });
+
+        svg += `
+            <text x="${centre}" y="${hauteurBarre + 14}" text-anchor="middle">
+                ${joueuse.nom}
+            </text>`;
+    });
+
+    // Légende
+    const s = seuils.map(Math.floor);
+    const tranches = [
+        `≤ ${s[0]}`,
+        `${s[0] + 1}-${s[1]}`,
+        `${s[1] + 1}-${s[2]}`,
+        `${s[2] + 1}-${s[3]}`,
+        `> ${s[3]}`
+    ];
+
+    tranches.forEach((texte, k) => {
+        const x = k * (largeur / 5) + 15;
+
+        svg += `
+            <rect x="${x}" y="${hauteurBarre + 28}" width="10" height="10"
+                  fill="#e84250" fill-opacity="${opacites[k]}"/>
+            <text x="${x + 15}" y="${hauteurBarre + 36}">${texte}</text>`;
+    });
+
+    conteneur.innerHTML = `
+        <svg viewBox="0 0 ${largeur} ${hauteurBarre + 42}" width="100%"
+             font-size="10" fill="#9d9d9c">
+            ${svg}
+        </svg>`;
+}
+
+
+// ==================================================
 // CLASSEMENT ET TABLEAU DES SCORES
 // ==================================================
 
@@ -438,6 +548,7 @@ function actualiserAffichage() {
 
     afficherTableauJoueuses(statistiques);
     afficherGraphiqueScores(lignes, statistiques);
+    afficherGraphiqueQuintiles(lignes, statistiques);
     afficherTableauScores(lignes);
 }
 
