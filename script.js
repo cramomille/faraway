@@ -292,9 +292,11 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
     const opacites = [0.1, 0.3, 0.5, 0.75, 1];
 
     const largeur = 460;
-    const hauteurBarre = 240;
-    const colonne = largeur / statistiques.length;
-    const largeurBarre = Math.min(colonne * 0.75, 50);
+    const gauche = 65;
+    const largeurBarre = largeur - gauche;
+    const hauteurBarre = 22;
+    const hauteurLigne = 30;
+    const basBarres = statistiques.length * hauteurLigne;
 
     let svg = "";
 
@@ -311,34 +313,32 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
             effectifs[tranche === -1 ? 4 : tranche]++;
         });
 
-        const centre = i * colonne + colonne / 2;
-        let y = hauteurBarre;
+        const y = i * hauteurLigne;
+        const yTexte = y + hauteurBarre / 2 + 3;
+        let x = gauche;
+
+        svg += `<text x="${gauche - 10}" y="${yTexte}" text-anchor="end">${joueuse.nom}</text>`;
 
         effectifs.forEach((effectif, k) => {
             const part = effectif / scores.length;
-            const h = part * hauteurBarre;
-            y -= h;
+            const l = part * largeurBarre;
 
             svg += `
-                <rect x="${centre - largeurBarre / 2}" y="${y}"
-                      width="${largeurBarre}" height="${h}"
+                <rect x="${x}" y="${y}" width="${l}" height="${hauteurBarre}"
                       fill="#e84250" fill-opacity="${opacites[k]}">
                     <title>${joueuse.nom} : ${Math.round(part * 100)} %</title>
                 </rect>`;
 
-            if (part >= 0.05) {
+            if (part >= 0.07) {
                 svg += `
-                    <text x="${centre}" y="${y + h / 2 + 3}" text-anchor="middle"
+                    <text x="${x + l / 2}" y="${yTexte}" text-anchor="middle"
                           fill="${k >= 3 ? "#fff" : "#000"}">
                         ${Math.round(part * 100)}%
                     </text>`;
             }
-        });
 
-        svg += `
-            <text x="${centre}" y="${hauteurBarre + 14}" text-anchor="middle">
-                ${joueuse.nom}
-            </text>`;
+            x += l;
+        });
     });
 
     // Légende
@@ -355,13 +355,13 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
         const x = k * (largeur / 5) + 15;
 
         svg += `
-            <rect x="${x}" y="${hauteurBarre + 28}" width="10" height="10"
+            <rect x="${x}" y="${basBarres + 8}" width="10" height="10"
                   fill="#e84250" fill-opacity="${opacites[k]}"/>
-            <text x="${x + 15}" y="${hauteurBarre + 36}">${texte}</text>`;
+            <text x="${x + 15}" y="${basBarres + 16}">${texte}</text>`;
     });
 
     conteneur.innerHTML = `
-        <svg viewBox="0 0 ${largeur} ${hauteurBarre + 42}" width="100%"
+        <svg viewBox="0 0 ${largeur} ${basBarres + 22}" width="100%"
              font-size="10" fill="#9d9d9c">
             ${svg}
         </svg>`;
