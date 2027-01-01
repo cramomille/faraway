@@ -26,67 +26,85 @@
             (plusieurs extensions peuvent être sélectionnées en même temps).
         </p>
 
-        <div id="filtres">
-            <button type="button" data-filtre="all" class="actif">All Games</button>
-            <button type="button" data-filtre="none">No Extension</button>
-            <button type="button" data-filtre="ext1">People from Below</button>
-            <button type="button" data-filtre="ext2">Under Starry Skies</button>
-            <button type="button" data-filtre="ext3">Beyond the Veil</button>
-        </div>
+        <nav id="onglets">
+            <button type="button" data-vue="vue-statistics" class="actif">statistics</button>
+            <button type="button" data-vue="vue-games">games</button>
+            <button type="button" data-vue="vue-new">new game</button>
+        </nav>
 
-        <div id="stats">
-            <i>loading...</i>
-        </div>
+        <section id="vue-statistics">
+            <div id="filtres">
+                <button type="button" data-filtre="all" class="actif">All Games</button>
+                <button type="button" data-filtre="none">No Extension</button>
+                <button type="button" data-filtre="ext1">People from Below</button>
+                <button type="button" data-filtre="ext2">Under Starry Skies</button>
+                <button type="button" data-filtre="ext3">Beyond the Veil</button>
+            </div>
 
-
-        <h2>STATISTICS BY PLAYER</h2>
-
-        <p class="description">
-            Bilan pour chaque personne ayant joué au moins 4 parties dans cette configuration : nombre de parties, pourcentage 
-            de victoires, nombre de scores dans le top 20 des scores, ainsi que les scores maximum, minimum et médian.
-        </p>
-
-        <div id="tableau-joueuses">
-            <i>loading...</i>
-        </div>
+            <div id="stats">
+                <i>loading...</i>
+            </div>
 
 
-        <h2>DISTRIBUTION OF SCORES</h2>
+            <h2>STATISTICS BY PLAYER</h2>
 
-        <p class="description">
-            Chaque point représente un score. Les points empilés correspondent à des scores identiques obtenus par la même
-            personne. Le point rouge marque son score le plus récent.
-        </p>
+            <p class="description">
+                Bilan pour chaque personne ayant joué au moins 4 parties dans cette configuration : nombre de parties, pourcentage 
+                de victoires, nombre de scores dans le top 20 des scores, ainsi que les scores maximum, minimum et médian.
+            </p>
 
-        <div id="graphique-scores">
-            <i>loading...</i>
-        </div>
-
-
-        <h2>SCORE QUINTILES BY PLAYER</h2>
-
-        <p class="description">
-            L'ensemble des scores de la configuration est découpé en 5 tranches égales (donc chaque groupe rassemble 20% des
-            scores). Les scores les plus faibles sont tout à gauche tandis que les scores les plus élevés sont tout à droite.
-            Chaque barre montre comment les scores d'une personne se répartissent entre ces tranches.
-        </p>
-
-        <div id="graphique-quintiles">
-            <i>loading...</i>
-        </div>
+            <div id="tableau-joueuses">
+                <i>loading...</i>
+            </div>
 
 
-        <h2>RANKING OF ALL SCORES</h2>
+            <h2>DISTRIBUTION OF SCORES</h2>
 
-        <p class="description">
-            Ensemble des scores de la configuration, classés des deux côtés à la fois : les meilleurs à gauche, les moins bons 
-            à droite. Les marques x1, x2 et x3 signalent les scores des trois dernières parties jouées, de la plus récente (x1) 
-            à la troisième plus récente (x3). Vous pouvez faire défiler pour voir la suite.
-        </p>
+            <p class="description">
+                Chaque point représente un score. Les points empilés correspondent à des scores identiques obtenus par la même
+                personne. Le point rouge marque son score le plus récent.
+            </p>
 
-        <div id="tableau-scores">
-            <i>loading...</i>
-        </div>
+            <div id="graphique-scores">
+                <i>loading...</i>
+            </div>
+
+
+            <h2>SCORE QUINTILES BY PLAYER</h2>
+
+            <p class="description">
+                L'ensemble des scores de la configuration est découpé en 5 tranches égales (donc chaque groupe rassemble 20% des
+                scores). Les scores les plus faibles sont tout à gauche tandis que les scores les plus élevés sont tout à droite.
+                Chaque barre montre comment les scores d'une personne se répartissent entre ces tranches.
+            </p>
+
+            <div id="graphique-quintiles">
+                <i>loading...</i>
+            </div>
+
+
+            <h2>RANKING OF ALL SCORES</h2>
+
+            <p class="description">
+                Ensemble des scores de la configuration, classés des deux côtés à la fois : les meilleurs à gauche, les moins bons 
+                à droite. Les marques x1, x2 et x3 signalent les scores des trois dernières parties jouées, de la plus récente (x1) 
+                à la troisième plus récente (x3). Vous pouvez faire défiler pour voir la suite.
+            </p>
+
+            <div id="tableau-scores">
+                <i>loading...</i>
+            </div>
+        </section>
+
+        <section id="vue-games" hidden>
+            <div id="liste-parties">
+                <i>loading...</i>
+            </div>
+        </section>
+
+        <section id="vue-new" hidden>
+            <p class="description">Bientôt disponible.</p>
+        </section>
 
     </main>
 

@@ -57,6 +57,42 @@ h2 {
     line-height: 1.5;
 }
 
+#onglets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 0 30px 0;
+}
+
+#onglets button {
+    background: none;
+    border: 1px solid transparent;
+    border-bottom-color: #000;   /* la ligne sous les onglets inactifs */
+    border-radius: 6px 6px 0 0;
+    padding: 8px 0;
+
+    font: inherit;
+    font-size: 12px;
+    text-align: center;
+    color: #9d9d9c;
+    cursor: pointer;
+}
+
+#onglets button.actif {
+    border-color: #000 #000 transparent #000;   /* haut, droite, bas, gauche */
+    color: #000;
+}
+
+.partie {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.partie-titre {
+    color: #9d9d9c;
+}
+
 #filtres {
     display: flex;
     justify-content: space-between;

@@ -551,6 +551,71 @@ function initialiserFiltres() {
 
 
 // ==================================================
+// ONGLETS
+// ==================================================
+
+function initialiserOnglets() {
+    const boutons = document.querySelectorAll("#onglets button");
+
+    boutons.forEach(bouton => {
+        bouton.addEventListener("click", () => {
+            boutons.forEach(b => {
+                b.classList.toggle("actif", b === bouton);
+                document.getElementById(b.dataset.vue).hidden = b !== bouton;
+            });
+        });
+    });
+}
+
+
+// ==================================================
+// LISTE DES PARTIES
+// ==================================================
+
+const nomsExtensions = {
+    ext1: "People from Below",
+    ext2: "Under Starry Skies",
+    ext3: "Beyond the Veil"
+};
+
+function afficherParties() {
+    const parties = {};
+
+    toutesLesLignes.forEach(ligne => {
+        parties[ligne.partie] ??= [];
+        parties[ligne.partie].push(ligne);
+    });
+
+    const blocs = Object.keys(parties)
+        .sort((a, b) => Number(b) - Number(a)) // la plus récente en haut
+        .map(numero => {
+            const joueuses = [...parties[numero]].sort((a, b) => b.score - a.score);
+            const extensions = joueuses[0].extensions
+                .map(ext => nomsExtensions[ext])
+                .join(" + ") || "none";
+
+            const bloc = document.createElement("div");
+            bloc.className = "partie";
+
+            const titre = document.createElement("div");
+            titre.className = "partie-titre";
+            titre.textContent = `GAME ${Number(numero)} | extension(s) : ${extensions}`;
+            bloc.appendChild(titre);
+
+            joueuses.forEach(joueuse => {
+                const ligne = document.createElement("div");
+                ligne.textContent = `${joueuse.joueuse} : ${joueuse.score}`;
+                bloc.appendChild(ligne);
+            });
+
+            return bloc;
+        });
+
+    document.getElementById("liste-parties").replaceChildren(...blocs);
+}
+
+
+// ==================================================
 // AFFICHAGE
 // ==================================================
 
@@ -577,15 +642,17 @@ function actualiserAffichage() {
 }
 
 async function afficherStatistiques() {
+    initialiserOnglets();
+
     try {
         await chargerParties();
+        afficherParties();
         initialiserFiltres();
         actualiserAffichage();
     } catch (erreur) {
         console.error(erreur);
-        document.getElementById("stats").textContent =
-            "Erreur lors du chargement des données.";
-        ["tableau-joueuses", "graphique-scores", "tableau-scores", "graphique-quintiles"]
+        document.getElementById("stats").textContent = "Erreur lors du chargement des données.";
+            ["tableau-joueuses", "graphique-scores", "tableau-scores", "graphique-quintiles", "liste-parties"]
             .forEach(id => document.getElementById(id).textContent = "");
     }
 }
