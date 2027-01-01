@@ -79,6 +79,122 @@ async function chargerParties() {
 
 
 // ==================================================
+// ONGLETS
+// ==================================================
+
+function initialiserOnglets() {
+    const boutons = document.querySelectorAll("#onglets button");
+
+    boutons.forEach(bouton => {
+        bouton.addEventListener("click", () => {
+            boutons.forEach(b => {
+                b.classList.toggle("actif", b === bouton);
+                document.getElementById(b.dataset.vue).hidden = b !== bouton;
+            });
+        });
+    });
+}
+
+
+// ==================================================
+// LISTE DES PARTIES
+// ==================================================
+
+const nomsExtensions = {
+    ext1: "People from Below",
+    ext2: "Under Starry Skies",
+    ext3: "Beyond the Veil"
+};
+
+function afficherParties() {
+    const parties = {};
+
+    toutesLesLignes.forEach(ligne => {
+        parties[ligne.partie] ??= [];
+        parties[ligne.partie].push(ligne);
+    });
+
+    const blocs = Object.keys(parties)
+        .sort((a, b) => Number(b) - Number(a)) // la plus récente en haut
+        .map(numero => {
+            const joueuses = [...parties[numero]].sort((a, b) => b.score - a.score);
+            const extensions = joueuses[0].extensions
+                .map(ext => nomsExtensions[ext])
+                .join(" + ") || "none";
+
+            const bloc = document.createElement("div");
+            bloc.className = "partie";
+
+            const titre = document.createElement("div");
+            titre.className = "partie-titre";
+            titre.textContent = `GAME ${Number(numero)} | extension(s) : ${extensions}`;
+            bloc.appendChild(titre);
+
+            joueuses.forEach(joueuse => {
+                const ligne = document.createElement("div");
+                ligne.textContent = `${joueuse.joueuse} : ${joueuse.score}`;
+                bloc.appendChild(ligne);
+            });
+
+            return bloc;
+        });
+
+    document.getElementById("liste-parties").replaceChildren(...blocs);
+}
+
+
+// ==================================================
+// FILTRES
+// ==================================================
+
+function filtrerLignes() {
+    if (selection.has("all")) return toutesLesLignes;
+
+    if (selection.has("none")) {
+        return toutesLesLignes.filter(l => l.extensions.length === 0);
+    }
+
+    // exactement les extensions sélectionnées, ni plus ni moins
+    return toutesLesLignes.filter(l =>
+        l.extensions.length === selection.size &&
+        l.extensions.every(ext => selection.has(ext))
+    );
+}
+
+function initialiserFiltres() {
+    const boutons = document.querySelectorAll("#filtres button");
+
+    boutons.forEach(bouton => {
+        bouton.addEventListener("click", () => {
+            const filtre = bouton.dataset.filtre;
+
+            if (filtre === "all" || filtre === "none") {
+                selection.clear();
+                selection.add(filtre);
+            } else {
+                selection.delete("all");
+                selection.delete("none");
+
+                if (selection.has(filtre)) {
+                    selection.delete(filtre);
+                } else {
+                    selection.add(filtre);
+                }
+            }
+
+            if (selection.size === 0) selection.add("all");
+
+            boutons.forEach(b =>
+                b.classList.toggle("actif", selection.has(b.dataset.filtre))
+            );
+
+            actualiserAffichage();
+        });
+    });
+}
+
+
+// ==================================================
 // SCORE ET MÉDIANE
 // ==================================================
 
@@ -496,122 +612,6 @@ function afficherTableauScores(lignes) {
     }
 
     document.getElementById("tableau-scores").replaceChildren(tableau);
-}
-
-
-// ==================================================
-// FILTRES
-// ==================================================
-
-function filtrerLignes() {
-    if (selection.has("all")) return toutesLesLignes;
-
-    if (selection.has("none")) {
-        return toutesLesLignes.filter(l => l.extensions.length === 0);
-    }
-
-    // exactement les extensions sélectionnées, ni plus ni moins
-    return toutesLesLignes.filter(l =>
-        l.extensions.length === selection.size &&
-        l.extensions.every(ext => selection.has(ext))
-    );
-}
-
-function initialiserFiltres() {
-    const boutons = document.querySelectorAll("#filtres button");
-
-    boutons.forEach(bouton => {
-        bouton.addEventListener("click", () => {
-            const filtre = bouton.dataset.filtre;
-
-            if (filtre === "all" || filtre === "none") {
-                selection.clear();
-                selection.add(filtre);
-            } else {
-                selection.delete("all");
-                selection.delete("none");
-
-                if (selection.has(filtre)) {
-                    selection.delete(filtre);
-                } else {
-                    selection.add(filtre);
-                }
-            }
-
-            if (selection.size === 0) selection.add("all");
-
-            boutons.forEach(b =>
-                b.classList.toggle("actif", selection.has(b.dataset.filtre))
-            );
-
-            actualiserAffichage();
-        });
-    });
-}
-
-
-// ==================================================
-// ONGLETS
-// ==================================================
-
-function initialiserOnglets() {
-    const boutons = document.querySelectorAll("#onglets button");
-
-    boutons.forEach(bouton => {
-        bouton.addEventListener("click", () => {
-            boutons.forEach(b => {
-                b.classList.toggle("actif", b === bouton);
-                document.getElementById(b.dataset.vue).hidden = b !== bouton;
-            });
-        });
-    });
-}
-
-
-// ==================================================
-// LISTE DES PARTIES
-// ==================================================
-
-const nomsExtensions = {
-    ext1: "People from Below",
-    ext2: "Under Starry Skies",
-    ext3: "Beyond the Veil"
-};
-
-function afficherParties() {
-    const parties = {};
-
-    toutesLesLignes.forEach(ligne => {
-        parties[ligne.partie] ??= [];
-        parties[ligne.partie].push(ligne);
-    });
-
-    const blocs = Object.keys(parties)
-        .sort((a, b) => Number(b) - Number(a)) // la plus récente en haut
-        .map(numero => {
-            const joueuses = [...parties[numero]].sort((a, b) => b.score - a.score);
-            const extensions = joueuses[0].extensions
-                .map(ext => nomsExtensions[ext])
-                .join(" + ") || "none";
-
-            const bloc = document.createElement("div");
-            bloc.className = "partie";
-
-            const titre = document.createElement("div");
-            titre.className = "partie-titre";
-            titre.textContent = `GAME ${Number(numero)} | extension(s) : ${extensions}`;
-            bloc.appendChild(titre);
-
-            joueuses.forEach(joueuse => {
-                const ligne = document.createElement("div");
-                ligne.textContent = `${joueuse.joueuse} : ${joueuse.score}`;
-                bloc.appendChild(ligne);
-            });
-
-            return bloc;
-        });
-
-    document.getElementById("liste-parties").replaceChildren(...blocs);
 }
 
 
