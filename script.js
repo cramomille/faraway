@@ -269,7 +269,7 @@ function afficherGraphiqueScores(lignes, statistiques) {
                 const dernier = Number(score) === dernierScore && k === n - 1;
 
                 svg += `<circle cx="${x(Number(score))}" cy="${y}" r="3"
-                            fill="${dernier ? "#e84250" : "#000"}"
+                            fill="${dernier ? "#e84250" : "#262626"}"
                             fill-opacity="1">
                             <title>${nom} : ${score}${dernier ? " (dernière partie)" : ""}</title>
                         </circle>`;
