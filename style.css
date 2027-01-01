@@ -57,6 +57,10 @@ h2 {
     line-height: 1.5;
 }
 
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
 #onglets {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -136,8 +140,9 @@ h2 {
 
 #stats strong {
     display: block;
-    font-size: 18px;
+    font-size: 12px;
     font-weight: normal;
+    color: #e84250;
 }
 
 #stats span {
