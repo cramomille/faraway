@@ -65,43 +65,21 @@ h2 {
 
 #onglets button {
     background: none;
-    border: none;
-    border-bottom: 1px solid #000;
-    padding: 9px 0 8px;
+    border: 1px solid transparent;
+    border-bottom-color: #000;   /* la ligne sous les onglets inactifs */
+    border-radius: 6px 6px 0 0;
+    padding: 8px 0;
 
     font: inherit;
     font-size: 12px;
+    text-align: center;
     color: #9d9d9c;
     cursor: pointer;
 }
 
 #onglets button.actif {
-    position: relative;
-    border: 1px solid #000;
-    border-bottom: none;
-    border-radius: 6px 6px 0 0;
-    padding: 8px 0 9px;
+    border-color: #000 #000 transparent #000;   /* haut, droite, bas, gauche */
     color: #000;
-}
-
-/* les deux petites courbes au pied de l'onglet actif */
-#onglets button.actif::before,
-#onglets button.actif::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    width: 7px;
-    height: 7px;
-}
-
-#onglets button.actif::before {
-    right: 100%;
-    background: radial-gradient(circle at 0 0, #fff 5.5px, #000 6px 7px, #fff 7.5px);
-}
-
-#onglets button.actif::after {
-    left: 100%;
-    background: radial-gradient(circle at 100% 0, #fff 5.5px, #000 6px 7px, #fff 7.5px);
 }
 
 .partie {
