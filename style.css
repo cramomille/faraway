@@ -93,29 +93,55 @@ h2 {
 }
 
 #filtres {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 0 35px 0
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin: 0 0 20px 0;
 }
 
 #filtres button {
+    grid-column: span 2;      /* 3 boutons sur la 2e ligne */
+    padding: 6px 2px;
+
     background: none;
-    border: none;
-    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+
     font: inherit;
     color: #9d9d9c;
     cursor: pointer;
 }
 
+/* all games et no extension : 2 boutons sur la 1re ligne */
+#filtres button:nth-child(-n+2) {
+    grid-column: span 3;
+}
+
 #filtres button.actif {
     color: #e84250;
+    border-color: #e84250;
 }
 
 #stats {
-    white-space: pre-line;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    text-align: center;
     font-size: 10px;
-    line-height: 1.7;
     margin-bottom: 25px;
+}
+
+#stats > i {
+    grid-column: 1 / -1;      /* messages sur toute la largeur */
+}
+
+#stats strong {
+    display: block;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+#stats span {
+    color: #9d9d9c;
 }
 
 #tableau-joueuses,

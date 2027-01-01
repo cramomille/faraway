@@ -624,14 +624,21 @@ function actualiserAffichage() {
     const scores = lignes.map(j => j.score);
     const nombreDeParties = new Set(lignes.map(j => j.partie)).size;
 
-    document.getElementById("stats").textContent =
-        scores.length === 0
-            ? "Aucune partie pour cette sélection."
-            : `Nombre de parties : ${nombreDeParties}
-             Nombre de scores  : ${scores.length}
-             Score maximum     : ${Math.max(...scores)}
-             Score minimum     : ${Math.min(...scores)}
-             Score médian      : ${calculerMediane(scores)}`;
+    const resume = scores.length === 0
+        ? []
+        : [
+            ["parties", nombreDeParties],
+            ["scores", scores.length],
+            ["max", Math.max(...scores)],
+            ["min", Math.min(...scores)],
+            ["médian", calculerMediane(scores)]
+        ];
+
+    document.getElementById("stats").innerHTML = resume.length === 0
+        ? "<i>Aucune partie pour cette sélection.</i>"
+        : resume.map(([nom, valeur]) =>
+            `<div><strong>${valeur}</strong><span>${nom}</span></div>`
+        ).join("");
 
     const statistiques = calculerStatistiquesJoueuses(lignes);
 
@@ -651,8 +658,8 @@ async function afficherStatistiques() {
         actualiserAffichage();
     } catch (erreur) {
         console.error(erreur);
-        document.getElementById("stats").textContent = "Erreur lors du chargement des données.";
-            ["tableau-joueuses", "graphique-scores", "tableau-scores", "graphique-quintiles", "liste-parties"]
+        document.getElementById("stats").innerHTML = "<i>Erreur lors du chargement des données.</i>";
+        ["tableau-joueuses", "graphique-scores", "tableau-scores", "graphique-quintiles", "liste-parties"]
             .forEach(id => document.getElementById(id).textContent = "");
     }
 }
