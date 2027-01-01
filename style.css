@@ -83,7 +83,7 @@ h2 {
 }
 
 .partie {
-    padding: 0 0 0 20px ;
+    padding: 10px 0 -10px 0 ;
     font-size: 10px;
     line-height: 1.7;
 }
