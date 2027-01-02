@@ -126,6 +126,11 @@ button {
     border-color: #e84250;
 }
 
+/* messages et "loading..." : italique gris (l'intro n'est pas concernée) */
+main div > i {
+    color: #e84250;
+}
+
 #stats {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -135,12 +140,13 @@ button {
 }
 
 #stats > i {
-    grid-column: 1 / -1;      /* messages sur toute la largeur */
+    grid-column: 1 / -1;
+    text-align: left;
 }
 
 #stats strong {
     display: block;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: normal;
     color: #e84250;
 }

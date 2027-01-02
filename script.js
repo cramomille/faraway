@@ -276,7 +276,7 @@ function afficherTableauJoueuses(statistiques) {
     const conteneur = document.getElementById("tableau-joueuses");
 
     if (statistiques.length === 0) {
-        conteneur.textContent = "Pas assez de parties dans cette configuration.";
+        conteneur.innerHTML = "<i>Pas assez de parties dans cette configuration.</i>";
         return;
     }
 
@@ -331,7 +331,7 @@ function afficherGraphiqueScores(lignes, statistiques) {
     const conteneur = document.getElementById("graphique-scores");
 
     if (statistiques.length === 0) {
-        conteneur.textContent = "Pas assez de parties dans cette configuration.";
+        conteneur.innerHTML = "<i>Pas assez de parties dans cette configuration.</i>";
         return;
     }
 
@@ -417,7 +417,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
     const conteneur = document.getElementById("graphique-quintiles");
 
     if (statistiques.length === 0) {
-        conteneur.textContent = "Pas assez de parties dans cette configuration.";
+        conteneur.innerHTML = "<i>Pas assez de parties dans cette configuration.</i>";
         return;
     }
 
@@ -524,8 +524,8 @@ function classerScores(liste) {
 function afficherTableauScores(lignes) {
 
     if (lignes.length === 0) {
-        document.getElementById("tableau-scores").textContent =
-            "Aucune partie dans cette configuration.";
+        document.getElementById("tableau-scores").innerHTML =
+            "<i>Aucune partie dans cette configuration.</i>";
         return;
     }
 
@@ -635,7 +635,7 @@ function actualiserAffichage() {
         ];
 
     document.getElementById("stats").innerHTML = resume.length === 0
-        ? "<i>Aucune partie pour cette sélection.</i>"
+        ? "<i>Aucune partie dans cette configuration.</i>"
         : resume.map(([nom, valeur]) =>
             `<div><strong>${valeur}</strong><span>${nom}</span></div>`
         ).join("");
