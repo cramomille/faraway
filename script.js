@@ -16,7 +16,7 @@ const couleurs_b = ["#ffdd94", "#f7ae83", "#ef776e", "#e73458", "#95254c"];
 
 // Thème tiré au hasard à chaque chargement
 const theme = Math.random() < 0.5
-    ? { accent: "#7f5ca3", quintiles: couleurs_a }
+    ? { accent: "#746EB2", quintiles: couleurs_a }
     : { accent: "#e73458", quintiles: couleurs_b };
 
 document.documentElement.style.setProperty("--accent", theme.accent);
