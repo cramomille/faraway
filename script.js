@@ -11,12 +11,13 @@ const codes = [
     "0111"  // People from Below + Under Starry Skies + Beyond the Veil
 ];
 const selection = new Set(["all"]);
-const couleurs_a = ["#f9c4a7", "#f191a3", "#c473a7", "#7f5ca3", "#4c3c90"];
+const couleurs_a = ["#ffdd94", "#f7ae83", "#ef776e", "#e73458", "#95254c"];
 const couleurs_b = ["#ffdd94", "#f7ae83", "#ef776e", "#e73458", "#95254c"];
+// const couleurs_x = ["#f9c4a7", "#f191a3", "#c473a7", "#7f5ca3", "#4c3c90"];
 
 // Thème tiré au hasard à chaque chargement
 const theme = Math.random() < 0.5
-    ? { accent: "#746EB2", quintiles: couleurs_a }
+    ? { accent: "#e73458", quintiles: couleurs_a }
     : { accent: "#e73458", quintiles: couleurs_b };
 
 document.documentElement.style.setProperty("--accent", theme.accent);
