@@ -467,7 +467,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
 
             svg += `
                 <rect x="${x}" y="${y}" width="${Math.max(l - espace, 0)}" height="${hauteurBarre}"
-                    fill="${theme.quintiles[k]}"
+                    fill="${theme.quintiles[k]}">
                     <title>${joueuse.nom} : ${Math.round(part * 100)} %</title>
                 </rect>`;
 
@@ -497,7 +497,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
 
         svg += `
             <rect x="${x}" y="${basBarres + 8}" width="10" height="10"
-                fill="${theme.quintiles[k]}"
+                fill="${theme.quintiles[k]}">
             <text x="${x + 15}" y="${basBarres + 16}">${texte}</text>`;
     });
 
