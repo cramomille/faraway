@@ -103,7 +103,32 @@
         </section>
 
         <section id="vue-new" hidden>
-            <p class="description">Bientôt disponible.</p>
+            <form id="formulaire">
+                <div id="extensions" class="choix">
+                    <button type="button" data-ext="ext1">People from Below</button>
+                    <button type="button" data-ext="ext2">Under Starry Skies</button>
+                    <button type="button" data-ext="ext3">Beyond the Veil</button>
+                </div>
+
+                <table id="saisie"></table>
+                <datalist id="noms"></datalist>
+
+                <div class="choix">
+                    <button type="button" id="moins">- joueuse</button>
+                    <button type="button" id="plus">+ joueuse</button>
+                </div>
+
+                <details id="acces">
+                    <summary>token GitHub</summary>
+                    <input type="password" id="token">
+                </details>
+
+                <div class="choix">
+                    <button type="submit" id="envoyer">enregistrer la partie</button>
+                </div>
+
+                <div id="message"></div>
+            </form>
         </section>
 
     </main>
