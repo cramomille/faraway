@@ -122,13 +122,13 @@ button {
 }
 
 #filtres button.actif {
-    color: #e84250;
-    border-color: #e84250;
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 /* messages et "loading..." : italique gris (l'intro n'est pas concernée) */
 main div > i {
-    color: #e84250;
+    color: var(--accent);
 }
 
 #stats {
@@ -148,7 +148,7 @@ main div > i {
     display: block;
     font-size: 14px;
     font-weight: normal;
-    color: #e84250;
+    color: var(--accent);
 }
 
 #stats span {
@@ -201,7 +201,7 @@ tbody tr {
 }
 
 .new {
-    color: #e84250;
+    color: var(--accent);
 }
 
 .col-left {

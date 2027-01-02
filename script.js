@@ -14,6 +14,13 @@ const selection = new Set(["all"]);
 const couleurs_a = ["#f9c4a7", "#f191a3", "#c473a7", "#7f5ca3", "#4c3c90"];
 const couleurs_b = ["#ffdd94", "#f7ae83", "#ef776e", "#e73458", "#95254c"];
 
+// Thème tiré au hasard à chaque chargement
+const theme = Math.random() < 0.5
+    ? { accent: "#7f5ca3", quintiles: couleurs_a }
+    : { accent: "#e73458", quintiles: couleurs_b };
+
+document.documentElement.style.setProperty("--accent", theme.accent);
+
 
 // ==================================================
 // CSV
@@ -385,7 +392,7 @@ function afficherGraphiqueScores(lignes, statistiques) {
                 const dernier = Number(score) === dernierScore && k === n - 1;
 
                 svg += `<circle cx="${x(Number(score))}" cy="${y}" r="3"
-                            fill="${dernier ? "#e84250" : "#262626"}"
+                            fill="${dernier ? theme.accent : "#303030"}"
                             fill-opacity="1">
                             <title>${nom} : ${score}${dernier ? " (dernière partie)" : ""}</title>
                         </circle>`;
@@ -459,7 +466,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
 
             svg += `
                 <rect x="${x}" y="${y}" width="${Math.max(l - espace, 0)}" height="${hauteurBarre}"
-                    fill="${couleurs_b[k]}">
+                    fill="${theme.quintiles[k]}"
                     <title>${joueuse.nom} : ${Math.round(part * 100)} %</title>
                 </rect>`;
 
@@ -489,7 +496,7 @@ function afficherGraphiqueQuintiles(lignes, statistiques) {
 
         svg += `
             <rect x="${x}" y="${basBarres + 8}" width="10" height="10"
-                fill="${couleurs_b[k]}"/>
+                fill="${theme.quintiles[k]}"
             <text x="${x + 15}" y="${basBarres + 16}">${texte}</text>`;
     });
 
